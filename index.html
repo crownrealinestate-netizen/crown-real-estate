@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,138 +7,422 @@
 <meta name="description" content="Crown Real Estate connects landowners, investors and businesses with agricultural, commercial and industrial land opportunities across India.">
 <meta name="theme-color" content="#f7f8fa">
 <title>Crown Real Estate | Land. Opportunity. Growth.</title>
+
 <style>
-:root{--ink:#14243a;--navy:#10233e;--blue:#1d4269;--gold:#b18a45;--muted:#657286;--line:#e5eaf0;--paper:#f7f8fa;--white:#fff;--shadow:0 18px 50px rgba(16,35,62,.09)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 44px));margin:auto}.topbar{background:var(--navy);color:#dbe4ef;font-size:12px;letter-spacing:.04em}.topbar .container{display:flex;justify-content:space-between;gap:18px;padding:9px 0}.topbar a{color:#fff}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.crest{width:45px;height:45px;border:1.5px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:25px;font-weight:bold}.brand strong{display:block;font-family:Georgia,serif;font-size:21px;letter-spacing:.09em;line-height:1.1}.brand small{font-size:9px;letter-spacing:.23em;color:var(--gold);font-weight:700}.navlinks{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:650;color:#34445a}.navlinks a:hover{color:var(--gold)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:4px;background:var(--navy);color:#fff!important;font-size:13px;font-weight:700;letter-spacing:.02em;border:1px solid var(--navy);transition:.2s}.btn:hover{background:var(--blue);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--navy)!important}.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff!important}.menu{display:none;border:1px solid var(--line);background:white;border-radius:5px;padding:9px 12px;font-size:20px}
-.hero{position:relative;min-height:590px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(9,26,47,.9) 0%,rgba(9,26,47,.73) 48%,rgba(9,26,47,.18) 100%),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85') center/cover}.hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,var(--gold),#e1c58c,var(--gold))}.hero-content{position:relative;z-index:1;max-width:720px;padding:85px 0}.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:800}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(42px,6vw,72px);line-height:1.05;margin:18px 0}.hero h1 span{color:#e2c58b}.hero p{max-width:590px;color:#e4eaf1;font-size:17px;margin:0 0 29px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero .outline{border-color:rgba(255,255,255,.6);color:white!important}.trustline{display:flex;gap:24px;flex-wrap:wrap;margin-top:45px;color:#dce5ee;font-size:12px}.trustline span:before{content:"✓";color:#e2c58b;margin-right:8px;font-weight:900}
-.stats{background:#fff;box-shadow:var(--shadow);position:relative;margin-top:-35px;z-index:2;border-radius:7px;display:grid;grid-template-columns:repeat(4,1fr);padding:27px 20px}.stat{text-align:center;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat b{display:block;font-family:Georgia,serif;font-size:27px;color:var(--navy)}.stat small{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-section{padding:88px 0}.section-head{max-width:700px;margin:0 auto 42px;text-align:center}.section-head .eyebrow{display:block}.section-head h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(31px,4vw,45px);line-height:1.15;margin:12px 0;color:var(--navy)}.section-head p{color:var(--muted);margin:0}.services{background:var(--paper)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.service{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:.25s}.service:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.service-img{height:205px;background-size:cover;background-position:center}.service-body{padding:25px}.service h3{font-family:Georgia,serif;font-size:24px;margin:0 0 9px;color:var(--navy)}.service p{font-size:14px;color:var(--muted);margin:0 0 17px}.arrow{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.04em}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.about-photo{min-height:440px;border-radius:7px;background:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=85') center/cover;position:relative}.about-photo:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:7px;z-index:-1}.about-copy h2{font:500 clamp(32px,4vw,46px)/1.12 Georgia,serif;color:var(--navy);margin:12px 0 20px}.about-copy p{color:var(--muted)}.ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}.ticks span{font-size:13px;font-weight:650}.ticks span:before{content:"✓";color:var(--gold);margin-right:9px}
-.process{background:var(--navy);color:#fff}.process .section-head h2{color:#fff}.process .section-head p{color:#c3cfdd}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{border-top:1px solid rgba(255,255,255,.25);padding:23px 8px 0 0}.step b{font:32px Georgia,serif;color:var(--gold)}.step h3{font-size:17px;margin:10px 0 6px}.step p{font-size:13px;color:#c3cfdd;margin:0}
-.requirement{background:var(--paper)}.form-wrap{display:grid;grid-template-columns:.85fr 1.15fr;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}.form-intro{background:var(--navy);color:white;padding:42px}.form-intro h2{font:500 35px/1.1 Georgia,serif;margin:12px 0}.form-intro p{color:#c8d3df;font-size:14px}.form-intro .contact-line{margin-top:30px;font-size:13px;color:#fff}.form-intro .contact-line a{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.footer-col a:hover{color:#e2c58b}.leadform{padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#526176}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3eb;border-radius:4px;padding:13px;font:14px inherit;color:var(--ink);background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:90px;resize:vertical}.leadform button{grid-column:1/-1;cursor:pointer}
-.cta{padding:68px 0;background:linear-gradient(100deg,#f7f8fa,#edf1f5)}.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{font:500 34px Georgia,serif;margin:0;color:var(--navy)}.cta p{color:var(--muted);margin:8px 0 0}
-footer{background:#0b1c31;color:#d7e0ea;padding:55px 0 20px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}.footer-brand p{max-width:340px;color:#aebdcd;font-size:13px}.footer-col h4{color:#fff;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin:5px 0 16px}.footer-col a,.footer-col p{display:block;color:#b7c4d2;font-size:13px;margin:8px 0}.copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:35px;padding-top:18px;color:#8fa0b3;font-size:11px;display:flex;justify-content:space-between;gap:15px}
-/* Lifetime visitor counter */
+:root{
+--ink:#14243a;--navy:#10233e;--blue:#1d4269;
+--gold:#b18a45;--muted:#657286;--line:#e5eaf0;
+--paper:#f7f8fa;--white:#fff;
+--shadow:0 18px 50px rgba(16,35,62,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;font-family:Inter,Arial,sans-serif;
+color:var(--ink);background:#fff;line-height:1.6
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.topbar{background:var(--navy);color:#dbe4ef;font-size:12px;letter-spacing:.04em}
+.topbar .container{display:flex;justify-content:space-between;gap:18px;padding:9px 0}
+.topbar a{color:#fff}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative}
+.brand{display:flex;align-items:center;gap:12px}
+.crest{
+width:45px;height:45px;border:1.5px solid var(--gold);
+border-radius:12px;display:grid;place-items:center;
+color:var(--gold);font-family:Georgia,serif;font-size:25px;font-weight:bold
+}
+.brand strong{display:block;font-family:Georgia,serif;font-size:21px;letter-spacing:.09em;line-height:1.1}
+.brand small{font-size:9px;letter-spacing:.23em;color:var(--gold);font-weight:700}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:650;color:#34445a}
+.navlinks a:hover{color:var(--gold)}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+padding:13px 20px;border-radius:4px;background:var(--navy);
+color:#fff!important;font-size:13px;font-weight:700;
+letter-spacing:.02em;border:1px solid var(--navy);transition:.2s;cursor:pointer
+}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn.outline{background:transparent;color:var(--navy)!important}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff!important}
+.menu{display:none;border:1px solid var(--line);background:white;border-radius:5px;padding:9px 12px;font-size:20px}
+
+.hero{
+position:relative;min-height:590px;display:flex;align-items:center;color:#fff;
+background:linear-gradient(90deg,rgba(9,26,47,.9),rgba(9,26,47,.18)),
+url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85') center/cover
+}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,var(--gold),#e1c58c,var(--gold))}
+.hero-content{position:relative;z-index:1;max-width:720px;padding:85px 0}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(42px,6vw,72px);line-height:1.05;margin:18px 0}
+.hero h1 span{color:#e2c58b}
+.hero p{max-width:590px;color:#e4eaf1;font-size:17px;margin:0 0 29px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .outline{border-color:rgba(255,255,255,.6);color:white!important}
+.trustline{display:flex;gap:24px;flex-wrap:wrap;margin-top:45px;color:#dce5ee;font-size:12px}
+.trustline span:before{content:"✓";color:#e2c58b;margin-right:8px;font-weight:900}
+
+.stats{
+background:#fff;box-shadow:var(--shadow);position:relative;margin-top:-35px;
+z-index:2;border-radius:7px;display:grid;grid-template-columns:repeat(4,1fr);padding:27px 20px
+}
+.stat{text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font-family:Georgia,serif;font-size:27px;color:var(--navy)}
+.stat small{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+section{padding:88px 0}
+.section-head{max-width:700px;margin:0 auto 42px;text-align:center}
+.section-head .eyebrow{display:block}
+.section-head h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(31px,4vw,45px);line-height:1.15;margin:12px 0;color:var(--navy)}
+.section-head p{color:var(--muted);margin:0}
+.services,.requirement{background:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:.25s}
+.service:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.service-img{height:205px;background-size:cover;background-position:center}
+.service-body{padding:25px}
+.service h3{font-family:Georgia,serif;font-size:24px;margin:0 0 9px;color:var(--navy)}
+.service p{font-size:14px;color:var(--muted);margin:0 0 17px}
+.arrow{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.04em}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-photo{
+min-height:440px;border-radius:7px;
+background:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=85') center/cover;
+position:relative
+}
+.about-photo:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:7px;z-index:-1}
+.about-copy h2{font:500 clamp(32px,4vw,46px)/1.12 Georgia,serif;color:var(--navy);margin:12px 0 20px}
+.about-copy p{color:var(--muted)}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+.ticks span{font-size:13px;font-weight:650}
+.ticks span:before{content:"✓";color:var(--gold);margin-right:9px}
+
+.process{background:var(--navy);color:#fff}
+.process .section-head h2{color:#fff}
+.process .section-head p{color:#c3cfdd}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{border-top:1px solid rgba(255,255,255,.25);padding:23px 8px 0 0}
+.step b{font:32px Georgia,serif;color:var(--gold)}
+.step h3{font-size:17px;margin:10px 0 6px}
+.step p{font-size:13px;color:#c3cfdd;margin:0}
+
+.form-wrap{display:grid;grid-template-columns:.85fr 1.15fr;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+.form-intro{background:var(--navy);color:white;padding:42px}
+.form-intro h2{font:500 35px/1.1 Georgia,serif;margin:12px 0}
+.form-intro p{color:#c8d3df;font-size:14px}
+.form-intro .contact-line{margin-top:30px;font-size:13px;color:#fff}
+.form-intro .contact-line a{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.leadform{padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#526176}
+.field input,.field select,.field textarea{
+width:100%;border:1px solid #dce3eb;border-radius:4px;
+padding:13px;font:14px Arial,sans-serif;color:var(--ink);background:#fff;outline:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{min-height:90px;resize:vertical}
+.leadform button{grid-column:1/-1}
+.form-status{grid-column:1/-1;font-size:13px;margin:0;color:var(--blue);font-weight:650}
+
+.cta{padding:68px 0;background:linear-gradient(100deg,#f7f8fa,#edf1f5)}
+.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.cta h2{font:500 34px Georgia,serif;margin:0;color:var(--navy)}
+.cta p{color:var(--muted);margin:8px 0 0}
+
+footer{background:#0b1c31;color:#d7e0ea;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.footer-brand p{max-width:340px;color:#aebdcd;font-size:13px}
+.footer-col h4{color:#fff;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin:5px 0 16px}
+.footer-col a,.footer-col p{display:block;color:#b7c4d2;font-size:13px;margin:8px 0}
+.footer-col a:hover{color:#e2c58b}
+.copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:35px;padding-top:18px;color:#8fa0b3;font-size:11px;display:flex;justify-content:space-between;gap:15px}
+
+/* Existing lifetime visitor counter */
 .visitor-counter{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px;padding:18px 20px;border:1px solid rgba(226,197,139,.28);border-radius:7px;background:rgba(255,255,255,.045);text-align:center}
 .visitor-counter .visitor-icon{font-size:22px;color:#e2c58b}
 .visitor-counter .visitor-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#aebdcd;font-weight:750}
 .visitor-counter strong{font:700 23px Georgia,serif;color:#e2c58b;min-width:35px}
 .visitor-counter .visitor-note{width:100%;font-size:10px;color:#8fa0b3}
-@media(max-width:850px){.navlinks{display:none;position:absolute;top:82px;left:0;right:0;background:white;padding:22px;z-index:10;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav>.btn{display:none}.hero{min-height:560px}.stats{grid-template-columns:1fr 1fr;row-gap:22px}.stat:nth-child(2){border:0}.cards{grid-template-columns:1fr}.service-img{height:230px}.about{grid-template-columns:1fr;gap:40px}.about-photo{min-height:330px;margin-right:18px}.steps{grid-template-columns:1fr 1fr}.form-wrap{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
-@media(max-width:560px){.container{width:min(100% - 30px,1160px)}.topbar .container{font-size:10px}.topbar .container span:last-child{display:none}.nav{height:76px;gap:10px}.brand{min-width:0;flex:1;gap:9px}.crest{width:42px;height:42px;flex:0 0 42px}.brand strong{font-size:clamp(14px,4vw,18px);white-space:nowrap;letter-spacing:.055em}.brand small{font-size:7px;letter-spacing:.13em;white-space:nowrap}.menu{flex:0 0 44px;padding:7px 10px}.navlinks{top:76px}.hero-content{padding:70px 0}.hero p{font-size:15px}.stats{padding:22px 10px}.stat b{font-size:23px}.stat small{font-size:9px}.stat{padding:0 4px}section{padding:65px 0}.ticks{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.leadform{padding:24px;grid-template-columns:1fr}.field.full,.leadform button{grid-column:auto}.form-intro{padding:30px}.cta-inner{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:auto}.copyright{flex-direction:column}}
+
+@media(max-width:850px){
+.navlinks{display:none;position:absolute;top:82px;left:0;right:0;background:white;padding:22px;z-index:10;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+.navlinks.open{display:flex}.menu{display:block}.nav>.btn{display:none}
+.hero{min-height:560px}.stats{grid-template-columns:1fr 1fr;row-gap:22px}
+.stat:nth-child(2){border:0}.cards{grid-template-columns:1fr}
+.service-img{height:230px}.about{grid-template-columns:1fr;gap:40px}
+.about-photo{min-height:330px;margin-right:18px}.steps{grid-template-columns:1fr 1fr}
+.form-wrap{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:560px){
+.container{width:min(100% - 30px,1160px)}
+.topbar .container{font-size:10px}.topbar .container span:last-child{display:none}
+.nav{height:76px;gap:10px}.brand{min-width:0;flex:1;gap:9px}
+.crest{width:42px;height:42px;flex:0 0 42px}
+.brand strong{font-size:clamp(14px,4vw,18px);white-space:nowrap;letter-spacing:.055em}
+.brand small{font-size:7px;letter-spacing:.13em;white-space:nowrap}
+.menu{flex:0 0 44px;padding:7px 10px}
+.navlinks{top:76px}.hero-content{padding:70px 0}.hero p{font-size:15px}
+.stats{padding:22px 10px}.stat b{font-size:23px}.stat small{font-size:9px}
+.stat{padding:0 4px}section{padding:65px 0}
+.ticks{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+.leadform{padding:24px;grid-template-columns:1fr}
+.field.full,.leadform button,.form-status{grid-column:auto}
+.form-intro{padding:30px}.cta-inner{align-items:flex-start;flex-direction:column}
+.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:auto}
+.copyright{flex-direction:column}
+}
 </style>
 </head>
+
 <body>
-<div class="topbar"><div class="container"><span>LAND ADVISORY • AGRICULTURAL • COMMERCIAL • INDUSTRIAL</span><span>Chittorgarh, Rajasthan, India &nbsp; | &nbsp; <a href="mailto:crownreal.in.estate@gmail.com">crownreal.in.estate@gmail.com</a></span></div></div>
+
+<div class="topbar">
+<div class="container">
+<span>LAND ADVISORY • AGRICULTURAL • COMMERCIAL • INDUSTRIAL</span>
+<span>Chittorgarh, Rajasthan, India &nbsp; | &nbsp;
+<a href="mailto:crownreal.in.estate@gmail.com">crownreal.in.estate@gmail.com</a></span>
+</div>
+</div>
+
 <header class="container nav">
-<a class="brand" href="#home" aria-label="Crown Real Estate home"><span class="crest">C</span><span><strong>CROWN REAL ESTATE</strong><small>LAND • INVESTMENT • OPPORTUNITY</small></span></a>
-<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#services">Our Expertise</a><a href="#about">About Us</a><a href="#process">How We Work</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="#contact">Discuss Your Requirement</a><button class="menu" id="menu" aria-label="Open menu">☰</button>
+<a class="brand" href="#home" aria-label="Crown Real Estate home">
+<span class="crest">C</span>
+<span><strong>CROWN REAL ESTATE</strong><small>LAND • INVESTMENT • OPPORTUNITY</small></span>
+</a>
+
+<nav class="navlinks" id="navlinks">
+<a href="#home">Home</a>
+<a href="#services">Our Expertise</a>
+<a href="#about">About Us</a>
+<a href="#process">How We Work</a>
+<a href="properties.html">Properties</a>
+<a href="#contact">Contact</a>
+<a href="admin.html">Admin</a>
+</nav>
+
+<a class="btn" href="#contact">Discuss Your Requirement</a>
+<button class="menu" id="menu" aria-label="Open menu">☰</button>
 </header>
+
 <main>
-<section class="hero" id="home"><div class="container"><div class="hero-content">
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
 <div class="eyebrow">A trusted approach to land opportunities</div>
 <h1>Land is an Asset.<br><span>Location is an Opportunity.</span></h1>
 <p>Connecting landowners, investors and businesses with agricultural, commercial and industrial land opportunities — with a focus on clarity, connectivity and long-term potential.</p>
-<div class="hero-actions"><a class="btn gold" href="#contact">Share Your Requirement</a><a class="btn outline" href="#services">Explore Our Expertise</a></div>
-<div class="trustline"><span>5 to 5,000 Bigha Deal Range</span><span>Owner & Investor Connect</span><span>Pan-India Enquiries</span></div>
-</div></div></section>
-<div class="container stats"><div class="stat"><b>5–5,000</b><small>Bigha Deal Range</small></div><div class="stat"><b>3</b><small>Land Segments</small></div><div class="stat"><b>India</b><small>Opportunity Network</small></div><div class="stat"><b>1:1</b><small>Requirement Focus</small></div></div>
-<section class="services" id="services"><div class="container"><div class="section-head"><span class="eyebrow">What we work with</span><h2>Land Solutions for Every Ambition</h2><p>From agricultural holdings to business-ready locations, we help bring the right people and property opportunities together.</p></div>
+<div class="hero-actions">
+<a class="btn gold" href="#contact">Share Your Requirement</a>
+<a class="btn outline" href="properties.html">Explore Properties</a>
+</div>
+<div class="trustline">
+<span>5 to 5,000 Bigha Deal Range</span>
+<span>Owner & Investor Connect</span>
+<span>Pan-India Enquiries</span>
+</div>
+</div>
+</div>
+</section>
+
+<div class="container stats">
+<div class="stat"><b>5–5,000</b><small>Bigha Deal Range</small></div>
+<div class="stat"><b>3</b><small>Land Segments</small></div>
+<div class="stat"><b>India</b><small>Opportunity Network</small></div>
+<div class="stat"><b>1:1</b><small>Requirement Focus</small></div>
+</div>
+
+<section class="services" id="services">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">What we work with</span>
+<h2>Land Solutions for Every Ambition</h2>
+<p>From agricultural holdings to business-ready locations, we help bring the right people and property opportunities together.</p>
+</div>
 <div class="cards">
-<article class="service"><div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80')"></div><div class="service-body"><h3>Agricultural Land</h3><p>Large land parcels, farm land and agricultural holdings for buyers, investors and landowners.</p><a class="arrow" href="#contact">ENQUIRE ABOUT LAND →</a></div></article>
-<article class="service"><div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80')"></div><div class="service-body"><h3>Commercial Land</h3><p>Locations suited to commercial development, highway-facing opportunities and business expansion.</p><a class="arrow" href="#contact">ENQUIRE ABOUT LAND →</a></div></article>
-<article class="service"><div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=80')"></div><div class="service-body"><h3>Industrial Land</h3><p>Land opportunities for industrial use, manufacturing, warehousing and large-scale requirements.</p><a class="arrow" href="#contact">ENQUIRE ABOUT LAND →</a></div></article>
-</div></div></section>
-<section id="about"><div class="container about"><div class="about-photo" role="img" aria-label="Modern architectural development"></div><div class="about-copy"><span class="eyebrow">About Crown Real Estate</span><h2>Built Around Land. Driven by Relationships.</h2><p>Crown Real Estate works to connect genuine land requirements with suitable property opportunities. We engage with landowners, buyers, investors and businesses to make the initial discovery and coordination process more organised and transparent.</p><p>Based in Chittorgarh, Rajasthan, we work across agricultural, commercial and industrial land requirements, including large-format transactions.</p><div class="ticks"><span>Requirement-led search</span><span>Landowner coordination</span><span>Large parcel enquiries</span><span>Location-focused approach</span></div><a class="btn" href="#contact">Connect With Our Team</a></div></div></section>
-<section class="process" id="process"><div class="container"><div class="section-head"><span class="eyebrow">A clear way forward</span><h2>From Requirement to Opportunity</h2><p>A structured starting point for buyers, sellers and landowners.</p></div><div class="steps">
+<article class="service">
+<div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80')"></div>
+<div class="service-body">
+<h3>Agricultural Land</h3>
+<p>Large land parcels, farm land and agricultural holdings for buyers, investors and landowners.</p>
+<a class="arrow" href="#contact">ENQUIRE ABOUT LAND →</a>
+</div>
+</article>
+<article class="service">
+<div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80')"></div>
+<div class="service-body">
+<h3>Commercial Land</h3>
+<p>Locations suited to commercial development, highway-facing opportunities and business expansion.</p>
+<a class="arrow" href="#contact">ENQUIRE ABOUT LAND →</a>
+</div>
+</article>
+<article class="service">
+<div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=80')"></div>
+<div class="service-body">
+<h3>Industrial Land</h3>
+<p>Land opportunities for industrial use, manufacturing, warehousing and large-scale requirements.</p>
+<a class="arrow" href="#contact">ENQUIRE ABOUT LAND →</a>
+</div>
+</article>
+</div>
+<div style="text-align:center;margin-top:30px">
+<a class="btn" href="properties.html">View Available Properties →</a>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container about">
+<div class="about-photo" role="img" aria-label="Modern architectural development"></div>
+<div class="about-copy">
+<span class="eyebrow">About Crown Real Estate</span>
+<h2>Built Around Land. Driven by Relationships.</h2>
+<p>Crown Real Estate works to connect genuine land requirements with suitable property opportunities. We engage with landowners, buyers, investors and businesses to make the initial discovery and coordination process more organised and transparent.</p>
+<p>Based in Chittorgarh, Rajasthan, we work across agricultural, commercial and industrial land requirements, including large-format transactions.</p>
+<div class="ticks">
+<span>Requirement-led search</span>
+<span>Landowner coordination</span>
+<span>Large parcel enquiries</span>
+<span>Location-focused approach</span>
+</div>
+<a class="btn" href="#contact">Connect With Our Team</a>
+</div>
+</div>
+</section>
+
+<section class="process" id="process">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">A clear way forward</span>
+<h2>From Requirement to Opportunity</h2>
+<p>A structured starting point for buyers, sellers and landowners.</p>
+</div>
+<div class="steps">
 <div class="step"><b>01</b><h3>Share Your Requirement</h3><p>Tell us the land type, preferred location, area and budget.</p></div>
 <div class="step"><b>02</b><h3>Opportunity Matching</h3><p>We coordinate around suitable property leads and availability.</p></div>
 <div class="step"><b>03</b><h3>Discussion & Site Visit</h3><p>Shortlist opportunities and coordinate further discussions or visits.</p></div>
 <div class="step"><b>04</b><h3>Due Diligence</h3><p>Independent legal, title, land-use and statutory checks should be completed before any transaction.</p></div>
-</div></div></section>
-<section class="requirement" id="contact"><div class="container"><div class="form-wrap"><div class="form-intro"><span class="eyebrow">Let's discuss land</span><h2>Tell Us What You're Looking For.</h2><p>Buying land, selling a property or exploring a large land requirement? Share a few details and Crown Real Estate can get in touch.</p><div class="contact-line">
+</div>
+</div>
+</section>
+
+<section class="requirement" id="contact">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">Let's discuss land</span>
+<h2>Tell Us What You're Looking For.</h2>
+<p>Buy land, sell property or explore an investment opportunity. Share your details privately with Crown Real Estate.</p>
+</div>
+
+<div class="form-wrap">
+<div class="form-intro">
+<span class="eyebrow">Let's discuss land</span>
+<h2>Buyers & Sellers Welcome.</h2>
+<p>Share your requirement or property details. Your contact information is submitted privately for the administrator and is not displayed publicly.</p>
+<div class="contact-line">
 ✉ <a href="mailto:crownreal.in.estate@gmail.com">crownreal.in.estate@gmail.com</a><br><br>
 ☎ <a href="tel:+919216645992">Call: +91 92166 45992</a><br><br>
 ◉ <a href="https://wa.me/919602917318" target="_blank" rel="noopener">WhatsApp: +91 96029 17318</a><br><br>
 ◎ <a href="https://www.instagram.com/crown_real_estate_pvt?avpt=MW5xaG15OGY3eGNoaw==" target="_blank" rel="noopener">Instagram: @crown_real_estate_pvt</a><br><br>
-⌖ 01/03 Ambe Market, Near Shastri Nagar,<br>&nbsp;&nbsp; Chittorgarh, Rajasthan 312001, India</div></div>
-<form class="leadform" id="leadform">
-<div class="field"><label for="name">Your Name</label><input id="name" name="name" required placeholder="Enter your name"></div>
-<div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" required placeholder="Your contact number"></div>
-<div class="field"><label for="interest">I am interested in</label><select id="interest" name="interest"><option>Buying land</option><option>Selling land</option><option>Investment opportunity</option><option>Property partnership</option></select></div>
-<div class="field"><label for="type">Land category</label><select id="type" name="type"><option>Agricultural</option><option>Commercial</option><option>Industrial</option><option>Other / Not sure</option></select></div>
-<div class="field"><label for="location">Preferred location</label><input id="location" name="location" placeholder="City, district or state"></div>
-<div class="field"><label for="area">Approx. land area</label><input id="area" name="area" placeholder="e.g. 50 bigha / 20 acres"></div>
-<div class="field full"><label for="details">Additional details</label><textarea id="details" name="details" placeholder="Tell us about your budget, road access or other requirements"></textarea></div>
-<button class="btn gold" type="submit">Send Enquiry by Email →</button>
-<p class="field full" style="font-size:11px;color:#788596;margin:0">This enquiry opens your email app with the details filled in. No information is stored on this demo website.</p>
-</form></div></div></section>
-<section class="cta"><div class="container cta-inner"><div><h2>Have a Land Requirement?</h2><p>Let's start with a clear conversation.</p></div><a class="btn" href="mailto:crownreal.in.estate@gmail.com?subject=Land%20Requirement%20-%20Crown%20Real%20Estate">Email Crown Real Estate</a></div></section>
-</main>
-<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#home"><span class="crest">C</span><span><strong style="color:white">CROWN REAL ESTATE</strong><small>LAND • INVESTMENT • OPPORTUNITY</small></span></a><p>Connecting landowners, investors and businesses with agricultural, commercial and industrial land opportunities.</p></div><div class="footer-col"><h4>Explore</h4><a href="#services">Agricultural Land</a><a href="#services">Commercial Land</a><a href="#services">Industrial Land</a><a href="#about">About Crown</a></div><div class="footer-col"><h4>Contact</h4><p>Ayush Choudhary · Owner</p><a href="tel:+919216645992">Call: +91 92166 45992</a><a href="https://wa.me/919602917318" target="_blank" rel="noopener">WhatsApp: +91 96029 17318</a><a href="https://www.instagram.com/crown_real_estate_pvt?avpt=MW5xaG15OGY3eGNoaw==" target="_blank" rel="noopener">Instagram: @crown_real_estate_pvt</a><a href="mailto:crownreal.in.estate@gmail.com">crownreal.in.estate@gmail.com</a><p>01/03 Ambe Market, Near Shastri Nagar,<br>Chittorgarh, Rajasthan 312001, India</p></div></div>
-
-<!-- Lifetime visitor count: displayed in the website footer -->
-<div class="visitor-counter" aria-live="polite">
-  <span class="visitor-icon" aria-hidden="true">♙</span>
-  <span class="visitor-label">Total Website Visitors</span>
-  <strong id="visitor-count">—</strong>
-  <span class="visitor-note" id="visitor-status">Crown Real Estate • Thank you for visiting</span>
+⌖ 01/03 Ambe Market, Near Shastri Nagar,<br>&nbsp;&nbsp; Chittorgarh, Rajasthan 312001, India
+</div>
 </div>
 
-<div class="copyright"><span>© <span id="year"></span> Crown Real Estate. All rights reserved.</span><span>Property information is subject to verification and due diligence.</span></div></div></footer>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
-document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
-document.getElementById('leadform').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const body=[...d.entries()].map(([k,v])=>k.toUpperCase()+': '+v).join('\n');const url='mailto:crownreal.in.estate@gmail.com?subject='+encodeURIComponent('New Website Enquiry - Crown Real Estate')+'&body='+encodeURIComponent(body);window.location.href=url;});
+<form class="leadform" id="leadform">
+<div class="field full">
+<label for="lead_type">I am a</label>
+<select id="lead_type" name="lead_type" required>
+<option value="">Select buyer or seller</option>
+<option value="buyer">Buyer / Investor</option>
+<option value="seller">Property Owner / Seller</option>
+</select>
+</div>
 
-/* CROWN REAL ESTATE - SUPABASE LIFETIME UNIQUE VISITOR COUNTER */
-(async function loadLifetimeVisitorCount(){
-  const SUPABASE_URL = 'https://sqztsveqrtncfkipdswe.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_cJ_P-MfoFNXHxaiC4O5C9Q_p4GGoI6l';
-  const countElement = document.getElementById('visitor-count');
-  const statusElement = document.getElementById('visitor-status');
+<div class="field">
+<label for="full_name">Your Name</label>
+<input id="full_name" name="full_name" required maxlength="100" placeholder="Enter your name">
+</div>
 
-  try {
-    // Create one stable ID per browser. Repeat visits from this browser
-    // will not increase the lifetime unique visitor count again.
-    let visitorId = localStorage.getItem('crown_real_estate_visitor_id');
+<div class="field">
+<label for="phone">Phone / WhatsApp</label>
+<input id="phone" name="phone" required maxlength="20" placeholder="Your contact number">
+</div>
 
-    if (!visitorId) {
-      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-        visitorId = window.crypto.randomUUID();
-      } else {
-        visitorId = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-          const r = Math.random() * 16 | 0;
-          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
-        });
-      }
-      localStorage.setItem('crown_real_estate_visitor_id', visitorId);
-    }
+<div class="field">
+<label for="email">Email (optional)</label>
+<input id="email" name="email" type="email" maxlength="150" placeholder="Your email">
+</div>
 
-    const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/crown_register_visitor', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_PUBLISHABLE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_PUBLISHABLE_KEY
-      },
-      body: JSON.stringify({ p_visitor_id: visitorId })
-    });
+<div class="field">
+<label for="property_type">Land Category</label>
+<select id="property_type" name="property_type">
+<option value="">Select category</option>
+<option>Agricultural</option>
+<option>Commercial</option>
+<option>Industrial</option>
+<option>Residential</option>
+<option>Other / Not sure</option>
+</select>
+</div>
 
-    if (!response.ok) {
-      throw new Error('Supabase request failed: ' + response.status);
-    }
+<div class="field">
+<label for="location">Location</label>
+<input id="location" name="location" maxlength="200" placeholder="City, district or state">
+</div>
 
-    const totalVisitors = await response.json();
-    countElement.textContent = Number(totalVisitors).toLocaleString('en-IN');
-    statusElement.textContent = 'Lifetime unique visitors • Thank you for visiting';
-  } catch (error) {
-    console.error('Crown visitor counter error:', error);
-    countElement.textContent = '—';
-    statusElement.textContent = 'Visitor count temporarily unavailable';
-  }
-})();
-</script>
-</body></html>
+<div class="field">
+<label for="area">Approx. Land Area</label>
+<input id="area" name="area" maxlength="100" placeholder="e.g. 50 bigha / 20 acres">
+</div>
+
+<div class="field full">
+<label for="message">Additional Details</label>
+<textarea id="message" name="message" maxlength="3000" placeholder="Budget, asking price, road access or other requirements"></textarea>
+</div>
+
+<button class="btn gold" id="submitBtn" type="submit">Submit Private Enquiry →</button>
+<p class="form-status" id="formStatus" role="status"></p>
+<p class="field full" style="font-size:11px;color:#788596;margin:0">
+Your enquiry is intended for Crown Real Estate's administrator. Do not submit passwords, bank details or identity documents.
+</p>
+</form>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container cta-inner">
+<div>
+<h2>Have a Land Requirement?</h2>
+<p>Let's start with a clear conversation.</p>
+</div>
+<a class="btn" href="mailto:crownreal.in.estate@gmail.com?subject=Land%20Requirement%20-%20Crown%20Real%20Estate">Email Crown Real Estate</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="brand" href="#home">
+<span class="crest">C</span>
+<span><strong style="color:white">CROWN REAL ESTATE</strong><small>LAND • INVESTMENT • OPPORTUNITY</small></span>
+</a>
+<p>Connecting landowners, investors and businesses with agricultural, commercial and industrial land opportunities.</p>
+</div>
+
+<div class="footer-col">
+<h4>Explore</h4>
+<a href="#services">Agricultural Land</a>
+<a href="#services">Commercial Land</a>
+<a href="#services">Industrial Land</a>
+<a href="properties.html">Available Properties</a>
+<a href="#about">About Crown
