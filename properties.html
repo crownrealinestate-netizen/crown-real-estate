@@ -1,6 +1,791 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Properties | Crown Real Estate</title><style>
-body{margin:0;font:16px Arial;color:#14243a;background:#f7f8fa}.wrap{max-width:1100px;margin:auto;padding:28px 20px}a{color:#1d4269}.top{background:#10233e;color:#fff;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{background:#fff;padding:22px;border:1px solid #e5eaf0}.muted{color:#657286}h1,h2{font-family:Georgia,serif}
-</style></head><body><div class="top"><div class="wrap"><a href="index.html" style="color:#fff">← Crown Real Estate</a><h1>Available Properties</h1><p>Only properties approved by Crown Real Estate are displayed here.</p></div></div><main class="wrap"><div id="list" class="grid">Loading properties…</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const sb=supabase.createClient('https://sqztsveqrtncfkipdswe.supabase.co','sb_publishable_cJ_P-MfoFNXHxaiC4O5C9Q_p4GGoI6l');
-(async()=>{const root=document.getElementById('list');const {data,error}=await sb.from('public_properties').select('id,title,property_type,location,area,description,asking_price,photo_url,video_url,created_at').order('created_at',{ascending:false});if(error){root.textContent='Properties are temporarily unavailable.';return}if(!data.length){root.textContent='No approved properties are listed right now. Contact us for off-market opportunities.';return}root.innerHTML='';data.forEach(p=>{const el=document.createElement('article');el.className='card';const title=document.createElement('h2');title.textContent=p.title;const meta=document.createElement('p');meta.className='muted';meta.textContent=[p.property_type,p.location,p.area,p.asking_price].filter(Boolean).join(' · ');const desc=document.createElement('p');desc.textContent=p.description||'';el.append(title,meta,desc);if(p.photo_url){const a=document.createElement('a');a.href=p.photo_url;a.target='_blank';a.rel='noopener';a.textContent='View photos';el.append(a)}if(p.video_url){const a=document.createElement('a');a.href=p.video_url;a.target='_blank';a.rel='noopener';a.textContent=' · View video';el.append(a)}root.append(el)})})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore agricultural, commercial and industrial properties listed with Crown Real Estate across India.">
+<meta name="theme-color" content="#10233e">
+
+<title>Properties | Crown Real Estate</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #10233e;
+  --gold: #b18a45;
+  --light: #f6f7f9;
+  --text: #263449;
+  --muted: #718096;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  background: var(--navy);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.navbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: white;
+}
+
+.brand-tagline {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d5c19c;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #e7eaf0;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #e2bd7d;
+}
+
+.contact-btn {
+  background: var(--gold);
+  color: white !important;
+  padding: 11px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid #718096;
+  color: white;
+  font-size: 24px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    linear-gradient(90deg, rgba(12,29,51,.96), rgba(12,29,51,.76)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+  padding: 85px 0;
+  color: white;
+  text-align: center;
+}
+
+.hero-label {
+  color: #dfbd83;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 54px);
+  margin: 13px 0;
+}
+
+.hero p {
+  color: #d7dce5;
+  max-width: 650px;
+  margin: auto;
+  font-size: 15px;
+}
+
+/* PAGE CONTENT */
+
+.section {
+  padding: 65px 0 85px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading span {
+  color: var(--gold);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* PROPERTY GRID */
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.property-card {
+  background: white;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid #e8ebef;
+  box-shadow: 0 5px 20px rgba(16,35,62,.06);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(16,35,62,.12);
+}
+
+.property-image {
+  height: 220px;
+  background: #e4e8ee;
+  position: relative;
+  overflow: hidden;
+}
+
+.property-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s;
+}
+
+.property-card:hover .property-image img {
+  transform: scale(1.04);
+}
+
+.property-type {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--navy);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.property-content {
+  padding: 20px;
+}
+
+.property-content h3 {
+  color: var(--navy);
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.35;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.property-location {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.property-location::before {
+  content: "📍 ";
+}
+
+.property-description {
+  color: #667085;
+  font-size: 13px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.property-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid #edf0f3;
+  padding-top: 14px;
+  margin-bottom: 16px;
+}
+
+.detail {
+  background: #f4f6f8;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #455468;
+}
+
+.property-price {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+
+.property-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-link {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--navy);
+  color: white;
+}
+
+.action-link.gold {
+  background: var(--gold);
+}
+
+.action-link:hover {
+  opacity: .85;
+}
+
+.loading,
+.empty,
+.error {
+  grid-column: 1 / -1;
+  background: white;
+  padding: 40px 20px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid #e8ebef;
+}
+
+.error {
+  color: #a33;
+}
+
+/* CTA */
+
+.cta {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.cta p {
+  color: #d2d9e3;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.cta a {
+  display: inline-block;
+  background: var(--gold);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+  background: #0b192c;
+  color: #c6ced9;
+  padding: 35px 0 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding-bottom: 25px;
+}
+
+.footer-brand {
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.footer-content p {
+  font-size: 13px;
+  color: #aeb8c7;
+  max-width: 400px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #e2bd7d;
+}
+
+.copyright {
+  border-top: 1px solid #29384d;
+  padding-top: 17px;
+  text-align: center;
+  font-size: 12px;
+  color: #8f9bad;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    min-height: 70px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 18px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-top: 1px solid #31435a;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 65px 15px;
+  }
+
+  .section {
+    padding: 45px 0 60px;
+  }
+
+  .property-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-image {
+    height: 215px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="index.html" class="brand">
+      <div class="logo">C</div>
+      <div>
+        <div class="brand-name">Crown Real Estate</div>
+        <div class="brand-tagline">LAND • INVESTMENT • OPPORTUNITY</div>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html" class="active">Properties</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="index.html#contact" class="contact-btn">Contact Us</a></li>
+    </ul>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Crown Real Estate Portfolio</div>
+    <h1>Explore Our Properties</h1>
+    <p>
+      Discover agricultural, commercial and industrial land opportunities.
+      Find the right property for your next investment.
+    </p>
+  </div>
+</section>
+
+<main class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>Our Listings</span>
+      <h2>Available Properties</h2>
+      <p>Explore verified listings published by Crown Real Estate.</p>
+    </div>
+
+    <div class="property-grid" id="propertyList">
+      <div class="loading">Loading properties...</div>
+    </div>
+
+  </div>
+</main>
+
+<section class="cta">
+  <div class="container">
+    <h2>Looking for a Property?</h2>
+    <p>Tell us what you are looking for. Our team will help you find the right opportunity.</p>
+    <a href="index.html#contact">Enquire Now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">Crown Real Estate</div>
+        <p>
+          Connecting landowners, investors and businesses with
+          agricultural, commercial and industrial land opportunities across India.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="https://www.instagram.com/crown_real_estate_pvt?avpt=MW5xaG15OGY3eGNoaw==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/919602917318" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> Crown Real Estate. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://sqztsveqrtncfkipdswe.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_cJ_P-MfoFNXHxaiC4O5C9Q_p4GGoI6l";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const propertyList = document.getElementById("propertyList");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+/* SAFE TEXT */
+
+function addText(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = value || "";
+  parent.appendChild(element);
+  return element;
+}
+
+/* SAFE URL VALIDATION */
+
+function validHttpUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (error) {}
+
+  return null;
+}
+
+/* PROPERTY CARD */
+
+function createPropertyCard(property) {
+
+  const card = document.createElement("article");
+  card.className = "property-card";
+
+  const imageBox = document.createElement("div");
+  imageBox.className = "property-image";
+
+  const photoUrl = validHttpUrl(property.photo_url);
+
+  if (photoUrl) {
+    const img = document.createElement("img");
+    img.src = photoUrl;
+    img.alt = property.title || "Crown Real Estate property";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.remove();
+      imageBox.style.background =
+        "linear-gradient(135deg,#dfe5ed,#b8c5d5)";
+    };
+
+    imageBox.appendChild(img);
+  }
+
+  const type = document.createElement("span");
+  type.className = "property-type";
+  type.textContent = property.property_type || "Property";
+  imageBox.appendChild(type);
+
+  card.appendChild(imageBox);
+
+  const content = document.createElement("div");
+  content.className = "property-content";
+
+  addText(content, "h3", "", property.title || "Property Listing");
+
+  if (property.location) {
+    addText(content, "div", "property-location", property.location);
+  }
+
+  if (property.description) {
+    addText(content, "p", "property-description", property.description);
+  }
+
+  const details = document.createElement("div");
+  details.className = "property-details";
+
+  if (property.area) {
+    addText(details, "span", "detail", "Area: " + property.area);
+  }
+
+  if (property.property_type) {
+    addText(details, "span", "detail", property.property_type);
+  }
+
+  content.appendChild(details);
+
+  if (property.asking_price) {
+    addText(content, "div", "property-price", "Price: " + property.asking_price);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "property-actions";
+
+  if (photoUrl) {
+    const photoLink = document.createElement("a");
+    photoLink.href = photoUrl;
+    photoLink.target = "_blank";
+    photoLink.rel = "noopener noreferrer";
+    photoLink.className = "action-link";
+    photoLink.textContent = "View Photos";
+    actions.appendChild(photoLink);
+  }
+
+  const videoUrl = validHttpUrl(property.video_url);
+
+  if (videoUrl) {
+    const videoLink = document.createElement("a");
+    videoLink.href = videoUrl;
+    videoLink.target = "_blank";
+    videoLink.rel = "noopener noreferrer";
+    videoLink.className = "action-link gold";
+    videoLink.textContent = "View Video";
+    actions.appendChild(videoLink);
+  }
+
+  const enquiryLink = document.createElement("a");
+  enquiryLink.href = "https://wa.me/919602917318?text=" +
+    encodeURIComponent(
+      "Hello Crown Real Estate, I am interested in this property: " +
+      (property.title || "Property") +
+      ". Please share more details."
+    );
+
+  enquiryLink.target = "_blank";
+  enquiryLink.rel = "noopener noreferrer";
+  enquiryLink.className = "action-link gold";
+  enquiryLink.textContent = "Enquire";
+
+  actions.appendChild(enquiryLink);
+
+  content.appendChild(actions);
+  card.appendChild(content);
+
+  return card;
+}
+
+/* LOAD PUBLIC PROPERTIES */
+
+async function loadProperties() {
+
+  propertyList.innerHTML = '<div class="loading">Loading properties...</div>';
+
+  try {
+
+    const { data, error } = await supabaseClient
+      .from("public_properties")
+      .select(
+        "id,title,property_type,location,area,description,asking_price,photo_url,video_url,created_at"
+      )
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    propertyList.replaceChildren();
+
+    if (!data || data.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent =
+        "No properties are currently listed. Please check again soon or contact our team.";
+      propertyList.appendChild(empty);
+      return;
+    }
+
+    data.forEach(property => {
+      propertyList.appendChild(createPropertyCard(property));
+    });
+
+  } catch (error) {
+
+    console.error("Property loading error:", error);
+
+    propertyList.replaceChildren();
+
+    const errorBox = document.createElement("div");
+    errorBox.className = "error";
+    errorBox.textContent =
+      "Properties could not be loaded right now. Please try again later or contact Crown Real Estate.";
+
+    propertyList.appendChild(errorBox);
+  }
+}
+
+loadProperties();
+</script>
+
+</body>
+</html>
